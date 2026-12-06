@@ -36,9 +36,14 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _newGame() {
-    game = Game(widget.driver, widget.tuk.color)
-      ..onCrash = () => HapticFeedback.heavyImpact()
-      ..onScore = () => HapticFeedback.lightImpact();
+    final g = Game(widget.driver, widget.tuk.color);
+    g.onCrash = () {
+      HapticFeedback.heavyImpact();
+    };
+    g.onScore = () {
+      HapticFeedback.lightImpact();
+    };
+    game = g;
     saved = false;
     newRecord = false;
   }
